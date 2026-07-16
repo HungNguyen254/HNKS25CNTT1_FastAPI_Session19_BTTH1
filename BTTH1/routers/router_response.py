@@ -15,19 +15,19 @@ router = APIRouter(
 async def create_warehouse(warehouse_info:WarehouseCreate,db:Session=Depends(get_db)):
     new_warehouse = handle_create_new_ware_house(warehouse_info,db)
     return new_warehouse
-@router.get('/')
+@router.get('/{ware_id}')
 async def find_warehouse(ware_id : int,db:Session=Depends(get_db)):
     check_warehouse = handle_find_warehouse(ware_id,db)
     if check_warehouse == False:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail='id not found')
     return check_warehouse
-@router.patch('/')
+@router.patch('/{package_id}')
 async def Update_package(package_id: int,package_info:PackageUpdate,db:Session=Depends(get_db)):
     check_pack = Handle_update_package(package_id,package_info,db)
     if check_pack == False:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail='id not found')
     return check_pack
-@router.delete('/')
+@router.delete('/{waybill_id}')
 async def Delete_waybill(waybill_id:int,db:Session=Depends(get_db)):
     check_waybill = handle_delete_waybill(waybill_id,db)
     if check_waybill == False:
